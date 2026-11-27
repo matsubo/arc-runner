@@ -1,0 +1,23 @@
+# actions-runner
+
+自前の ARC ランナー（p720 の CI 用 VM の scale set）が使うランナーのイメージ `ghcr.io/matsubo/actions-runner`。
+
+標準の `ghcr.io/actions/actions-runner:latest` に、GitHub-hosted には入っているのに標準のイメージには無いものを足している。
+
+| パッケージ | 無いと |
+|---|---|
+| `gh` | `gh: command not found`（自動マージ・ラベル付け・issue の手順） |
+| `build-essential` | native extension の gem（json・racc など）が入らない |
+| `libatomic1` | `actions/setup-node` の node が exit 127 で止まる |
+
+## 作り直し
+
+`.github/workflows/build.yml` が毎日 03:17 JST に、標準のイメージの最新から作り直して push する。main への push と手動の実行でも作る。
+タグは `latest` と `<ランナーの版>-<YYYYMMDD>`（例 `2.338.2-20261127`）。
+
+ARC のランナーは自分では更新しない。GitHub は、新しいランナーの版が出てから 30 日たっても古い版のランナーにはジョブを回さない。
+このワークフローが失敗し続けると、このイメージを使うランナーの CI が 1 か月以内に全部止まる。
+
+## 切り戻し
+
+使う側（ARC の値）の `image:` を `ghcr.io/actions/actions-runner:latest` に戻す。前の日のイメージに戻すなら日付のタグを指定する。
