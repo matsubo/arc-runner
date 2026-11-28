@@ -1,6 +1,6 @@
 name: Build
 
-# Builds and pushes ghcr.io/matsubo/actions-runner (Dockerfile).
+# Builds and pushes ghcr.io/matsubo/arc-runner (Dockerfile).
 #
 # Daily, because the image is the stock ghcr.io/actions/actions-runner:latest
 # plus a few packages: ARC runners never self-update, and GitHub stops queueing

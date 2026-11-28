@@ -1,6 +1,6 @@
-# actions-runner
+# arc-runner
 
-自前の ARC ランナー（p720 の CI 用 VM の scale set）が使うランナーのイメージ `ghcr.io/matsubo/actions-runner`。
+自前の ARC ランナー（p720 の CI 用 VM の scale set）が使うランナーのイメージ `ghcr.io/matsubo/arc-runner`。
 
 標準の `ghcr.io/actions/actions-runner:latest` に、GitHub-hosted には入っているのに標準のイメージには無いものを足している。
 
