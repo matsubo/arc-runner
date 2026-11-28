@@ -10,6 +10,10 @@ name: Build
 #
 # GitHub-hosted on purpose: a self-hosted runner building its own image could
 # not recover from a broken one.
+#
+# GitHub disables a public repository's schedule after 60 days without
+# repository activity, and this repository rarely changes: the keepalive job
+# re-enables the workflow on every run, which restarts those 60 days.
 
 on:
   schedule:
@@ -66,3 +70,15 @@ jobs:
           docker tag "$IMAGE:latest" "$IMAGE:$TAG-$(date -u +%Y%m%d)"
           docker push --all-tags "$IMAGE"
           echo "Pushed $IMAGE:latest (runner $TAG)" >> "$GITHUB_STEP_SUMMARY"
+
+  keepalive:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Re-enable this workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/build.yml/enable"
