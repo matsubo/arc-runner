@@ -55,6 +55,11 @@ jobs:
             cc --version
             make --version
             ldconfig -p | grep "libatomic.so.1 "
+            export PATH="/opt/node/bin:/opt/bun/bin:$PATH"
+            node --version | grep "^v26\\."
+            npm --version
+            npx --version
+            bun --version | grep -Fx 1.4.2
             /home/runner/bin/Runner.Listener --version | grep -xE "[0-9]+\.[0-9]+\.[0-9]+"
           ' | tee check.txt
           echo "runner=$(tail -n 1 check.txt)" >> "$GITHUB_OUTPUT"

@@ -22,4 +22,9 @@ RUN install -d -m 755 /etc/apt/keyrings \
  && apt-get install -y --no-install-recommends build-essential gh libatomic1 \
  && rm -rf /var/lib/apt/lists/*
 
+# Opt-in only: other scale sets select their own runtimes. Preserve npm/npx's
+# relative symlinks and keep Bun independent of Node version selection.
+COPY --from=node:26-bookworm-slim /usr/local/ /opt/node/
+COPY --from=oven/bun:1.4.2 /usr/local/bin/bun /opt/bun/bin/bun
+
 USER runner
