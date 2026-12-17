@@ -10,6 +10,11 @@
 | `build-essential` | native extension の gem（json・racc など）が入らない |
 | `libatomic1` | `actions/setup-node` の node が exit 127 で止まる |
 
+Node.js 26 (including npm and npx) and Bun 1.4.2 are preinstalled but not on
+`PATH`. Jobs can opt in by adding `/opt/node/bin` and `/opt/bun/bin` to
+`GITHUB_PATH` after checking their project versions. Other jobs keep their
+existing tool selection.
+
 ## 作り直し
 
 `.github/workflows/build.yml` が毎日 03:17 JST に、標準のイメージの最新から作り直して push する。main への push と手動の実行でも作る。
